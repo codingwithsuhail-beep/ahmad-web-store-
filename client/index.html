@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Web Store — Premium Websites That Convert</title>
+    <meta name="description"
+        content="Get your business online in 24-48 hours. Premium customized website templates for businesses, portfolios, and special occasions.">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFB6B9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ahmad Web">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.svg">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <!-- Background Animations -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- 0. ANNOUNCEMENT BAR -->
+    <div class="announcement-bar" id="announcement-bar">
+        <div class="announcement-inner">
+            <span class="announcement-sparkle">✨</span>
+            <p><strong>Launch Offer:</strong> Flat 40% OFF all templates — Limited time only!</p>
+            <a href="#templates" class="announcement-cta">Grab the deal →</a>
+            <button class="announcement-close" id="announcement-close" aria-label="Close">&times;</button>
+        </div>
+    </div>
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="ph-fill ph-heart"></i>
+                ahmad web store
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-item">Home</a>
+                <a href="#templates" class="nav-item">Templates</a>
+                <a href="#pricing" class="nav-item">Pricing</a>
+                <a href="#reviews" class="nav-item">Reviews</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button id="theme-toggle"
+                    style="border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; padding: 0.5rem; color: var(--text-primary); transition: color 0.3s;"
+                    aria-label="Toggle Theme">
+                    <i class="ph ph-moon" id="theme-icon"></i>
+                </button>
+                <a href="#templates" class="btn-primary" style="margin-left: 0.5rem;">Make it yours ❤️</a>
+                <button class="mobile-menu-btn"><i class="ph ph-list"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Slide-in Menu -->
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="mobile-nav-content">
+            <button class="mobile-close-btn"><i class="ph ph-x"></i></button>
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#templates" class="mobile-link">Templates</a>
+            <a href="#pricing" class="mobile-link">Pricing</a>
+            <a href="#reviews" class="mobile-link">Reviews</a>
+            <a href="#faq" class="mobile-link">FAQ</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+            <a href="#templates" class="btn-primary" style="margin-top: 1rem; text-align: center;">Make it yours ❤️</a>
+        </div>
+    </div>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero fade-in-section">
+        <div class="hero-content">
+            <h1 class="hero-title">We Build Premium Websites That <span class="gradient-text">Convert 🚀</span></h1>
+            <p class="hero-subtitle">Get your business online in 24–48 hours</p>
+            <div class="hero-ctas">
+                <a href="#templates" class="btn-primary glow-effect">Explore templates</a>
+                <a href="#how-it-works" class="btn-secondary">See how it works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STATS COUNTER -->
+    <section id="stats-section" class="stats-section fade-in-section">
+        <div class="section-container" style="padding: 3rem 2rem;">
+            <div class="stats-grid">
+                <div class="stat-item glass-card">
+                    <div class="stat-number" data-target="500" data-suffix="+">0</div>
+                    <div class="stat-label">Websites Delivered</div>
+                </div>
+                <div class="stat-item glass-card">
+                    <div class="stat-number" data-target="200" data-suffix="+">0</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item glass-card">
+                    <div class="stat-number" data-target="4" data-suffix=".9 ★">0</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item glass-card">
+                    <div class="stat-number" data-target="24" data-suffix="h">0</div>
+                    <div class="stat-label">Average Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CATEGORY FILTER (Placed before showcase for flow) -->
+    <section id="templates" class="templates-section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title">Magical Templates</h2>
+            <div class="category-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="professional">Business 💼</button>
+                <button class="filter-btn" data-filter="portfolio">Portfolio ✨</button>
+                <button class="filter-btn" data-filter="e-commerce">Store 🛍️</button>
+                <button class="filter-btn" data-filter="wedding">Wedding 💍</button>
+                <button class="filter-btn" data-filter="birthday">Birthday 🎂</button>
+                <button class="filter-btn" data-filter="apology">Apology 😔</button>
+            </div>
+
+            <!-- 3. TEMPLATE SHOWCASE -->
+            <div class="template-grid">
+                <!-- Templates will be injected here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section id="how-it-works" class="how-it-works fade-in-section">
+        <div class="section-container" style="max-width: 1000px;">
+            <h2 class="section-title text-center" style="margin-bottom: 1rem;">How it works</h2>
+            <p class="hero-subtitle text-center" style="margin-bottom: 4rem;">Create your personalized page in just a
+                few simple steps.</p>
+            <div class="steps-grid four-steps">
+                <div class="step-card glass-card" style="transition-delay: 0.1s;">
+                    <div class="step-number gradient-text">01</div>
+                    <h4>Pick a design you like</h4>
+                    <p>Browse through beautifully crafted templates and choose one that matches your moment. Each design
+                        is already polished — you're just picking the vibe.</p>
+                </div>
+                <div class="step-card glass-card" style="transition-delay: 0.2s;">
+                    <div class="step-number gradient-text">02</div>
+                    <h4>Fill it in</h4>
+                    <p>Add your words, your photos, your details. The page becomes personal in minutes. No design skills
+                        needed — just your emotions.</p>
+                </div>
+                <div class="step-card glass-card" style="transition-delay: 0.3s;">
+                    <div class="step-number gradient-text">03</div>
+                    <h4>Pay when you're ready</h4>
+                    <p>Take your time. When everything feels perfect, make a one-time payment. No subscriptions. No
+                        hidden charges.</p>
+                </div>
+                <div class="step-card glass-card" style="transition-delay: 0.4s;">
+                    <div class="step-number gradient-text">04</div>
+                    <h4>Share your link</h4>
+                    <p>Go live with your unique page and share it with someone special. You can come back and update it
+                        anytime — it stays yours forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5 PRICING COMPARISON TABLE -->
+    <section id="pricing" class="pricing-section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title text-center">Simple, Transparent Pricing</h2>
+            <p class="hero-subtitle text-center" style="margin-bottom: 4rem;">Choose the plan that fits your needs. No hidden fees, ever.</p>
+
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card glass-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Starter</h3>
+                        <p class="pricing-desc">Perfect for personal projects</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="pricing-currency">₹</span>
+                        <span class="pricing-amount">599</span>
+                        <span class="pricing-period">one-time</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="ph ph-check-circle"></i> 1 Page Website</li>
+                        <li><i class="ph ph-check-circle"></i> Mobile Responsive</li>
+                        <li><i class="ph ph-check-circle"></i> 1 Revision</li>
+                        <li><i class="ph ph-check-circle"></i> 48h Delivery</li>
+                        <li class="pricing-feature-disabled"><i class="ph ph-x-circle"></i> Custom Domain Setup</li>
+                        <li class="pricing-feature-disabled"><i class="ph ph-x-circle"></i> SEO Optimization</li>
+                        <li class="pricing-feature-disabled"><i class="ph ph-x-circle"></i> Priority Support</li>
+                    </ul>
+                    <button class="pricing-cta btn-outline">Get Started</button>
+                </div>
+
+                <!-- Professional (Recommended) -->
+                <div class="pricing-card glass-card pricing-popular">
+                    <span class="pricing-badge">🔥 Most Popular</span>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Professional</h3>
+                        <p class="pricing-desc">Best for businesses</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="pricing-currency">₹</span>
+                        <span class="pricing-amount">1,999</span>
+                        <span class="pricing-period">one-time</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="ph ph-check-circle"></i> Multi-Page Website</li>
+                        <li><i class="ph ph-check-circle"></i> Mobile Responsive</li>
+                        <li><i class="ph ph-check-circle"></i> 3 Revisions</li>
+                        <li><i class="ph ph-check-circle"></i> 24h Delivery</li>
+                        <li><i class="ph ph-check-circle"></i> Custom Domain Setup</li>
+                        <li><i class="ph ph-check-circle"></i> Basic SEO</li>
+                        <li class="pricing-feature-disabled"><i class="ph ph-x-circle"></i> Priority Support</li>
+                    </ul>
+                    <button class="pricing-cta btn-primary glow-effect">Get Started</button>
+                </div>
+
+                <!-- Business -->
+                <div class="pricing-card glass-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Business</h3>
+                        <p class="pricing-desc">For serious businesses</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="pricing-currency">₹</span>
+                        <span class="pricing-amount">5,999</span>
+                        <span class="pricing-period">one-time</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="ph ph-check-circle"></i> Fully Custom Design</li>
+                        <li><i class="ph ph-check-circle"></i> Mobile Responsive</li>
+                        <li><i class="ph ph-check-circle"></i> Unlimited Revisions</li>
+                        <li><i class="ph ph-check-circle"></i> 24h Priority Delivery</li>
+                        <li><i class="ph ph-check-circle"></i> Custom Domain Setup</li>
+                        <li><i class="ph ph-check-circle"></i> Full SEO Optimization</li>
+                        <li><i class="ph ph-check-circle"></i> Priority WhatsApp Support</li>
+                    </ul>
+                    <button class="pricing-cta btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. REVIEWS -->
+    <section id="reviews" class="reviews-section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title text-center">Loved by thousands</h2>
+            <div class="reviews-carousel">
+                <div class="reviews-track">
+                    <!-- Cards for infinite loop -->
+                    <div class="review-card glass-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p>"I sent the Love template to my girlfriend for our anniversary. She literally cried happy
+                            tears!"</p>
+                        <div class="reviewer">
+                            <div class="avatar" style="background-color: #ffb6b9;">K</div>
+                            <span>Karan S.</span>
+                        </div>
+                    </div>
+                    <div class="review-card glass-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p>"The apology template saved my relationship. It felt so premium and thoughtful."</p>
+                        <div class="reviewer">
+                            <div class="avatar" style="background-color: #a8e6cf;">R</div>
+                            <span>Rahul M.</span>
+                        </div>
+                    </div>
+                    <div class="review-card glass-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p>"Such a cute concept! Got the birthday page for my best friend. The animations are gorgeous."
+                        </p>
+                        <div class="reviewer">
+                            <div class="avatar" style="background-color: #ffd3b6;">P</div>
+                            <span>Priya T.</span>
+                        </div>
+                    </div>
+                    <!-- Clones -->
+                    <div class="review-card glass-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p>"I sent the Love template to my girlfriend for our anniversary. She literally cried happy
+                            tears!"</p>
+                        <div class="reviewer">
+                            <div class="avatar" style="background-color: #ffb6b9;">K</div>
+                            <span>Karan S.</span>
+                        </div>
+                    </div>
+                    <div class="review-card glass-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p>"The apology template saved my relationship. It felt so premium and thoughtful."</p>
+                        <div class="reviewer">
+                            <div class="avatar" style="background-color: #a8e6cf;">R</div>
+                            <span>Rahul M.</span>
+                        </div>
+                    </div>
+                    <div class="review-card glass-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p>"Such a cute concept! Got the birthday page for my best friend. The animations are gorgeous."
+                        </p>
+                        <div class="reviewer">
+                            <div class="avatar" style="background-color: #ffd3b6;">P</div>
+                            <span>Priya T.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6.5 FAQ SECTION -->
+    <section id="faq" class="faq-section fade-in-section">
+        <div class="section-container" style="max-width: 800px;">
+            <h2 class="section-title text-center">Frequently Asked Questions</h2>
+            <p class="hero-subtitle text-center" style="margin-bottom: 3rem;">Everything you need to know before getting started.</p>
+
+            <div class="faq-list">
+                <div class="faq-item glass-card">
+                    <button class="faq-question">
+                        <span>How long does it take to get my website?</span>
+                        <i class="ph ph-caret-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most templates are delivered within 24–48 hours after you submit your details. Premium and custom designs may take up to 3–5 business days depending on complexity.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-question">
+                        <span>Can I customize the template?</span>
+                        <i class="ph ph-caret-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can personalize the text, images, colors, and content. Just provide your details in the order form and we'll tailor it for you.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-question">
+                        <span>What's included in the price?</span>
+                        <i class="ph ph-caret-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Every plan includes the complete website, mobile responsiveness, and free hosting setup. Higher plans include custom domain setup, SEO optimization, and priority support.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-question">
+                        <span>Do you offer refunds?</span>
+                        <i class="ph ph-caret-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we offer a 100% refund if the work hasn't been started. Once development begins, we offer unlimited revisions to make sure you're satisfied.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-question">
+                        <span>Will my website work on mobile phones?</span>
+                        <i class="ph ph-caret-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>100% yes! All our websites are fully responsive and optimized for mobile, tablet, and desktop. They look stunning on every screen size.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card">
+                    <button class="faq-question">
+                        <span>How do I contact you for support?</span>
+                        <i class="ph ph-caret-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can reach me anytime via WhatsApp (fastest), email at thugbhai86@gmail.com, or through the contact form on this website. I typically respond within a few hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CTA SECTION -->
+    <section class="cta-section fade-in-section">
+        <div class="cta-container glass-card">
+            <h2>Make someone feel special today.</h2>
+            <a href="#templates" class="btn-primary cta-large">Create your page now</a>
+        </div>
+    </section>
+
+    <!-- 8. ABOUT ME SECTION -->
+    <section id="about" class="about-section fade-in-section">
+        <div class="section-container" style="max-width: 1100px;">
+            <div class="about-grid">
+                <!-- Left: Profile Photo -->
+                <div class="about-photo-wrapper">
+                    <div class="about-photo-ring">
+                        <img src="/assets/images/profile.jpeg" alt="Ahmad" class="about-photo">
+                    </div>
+                </div>
+
+                <!-- Right: Text Content -->
+                <div class="about-content glass-card">
+                    <h2 class="about-headline">Hi, I'm Ahmad 👋</h2>
+                    <h3 class="about-subheadline gradient-text">I create digital experiences that help people express
+                        their feelings.</h3>
+
+                    <div class="about-desc">
+                        <p>Ahmad web store started with a simple idea — making it easy for anyone to turn their emotions
+                            into something beautiful and shareable.</p>
+                        <p>Whether it's a birthday, an apology, or a love message, I help you create something
+                            meaningful without needing any design skills.</p>
+                        <p>Every page is crafted with care, so when you share it, it actually feels special.</p>
+                    </div>
+
+                    <div class="about-highlights">
+                        <div class="highlight-badge"><i class="ph ph-map-pin"></i> Based in India 🇮🇳</div>
+                        <div class="highlight-badge"><i class="ph ph-lightning"></i> Fast delivery (24h)</div>
+                        <div class="highlight-badge"><i class="ph ph-heart"></i> Emotional experiences</div>
+                        <div class="highlight-badge"><i class="ph ph-paint-brush"></i> Clean, modern design</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Shapes specifically for this section -->
+        <div class="about-shapes">
+            <div class="shape a-shape-1"></div>
+            <div class="shape a-shape-2"></div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION -->
+    <section id="contact" class="contact-section fade-in-section">
+        <div class="section-container" style="max-width: 1000px;">
+            <h2 class="section-title text-center" style="margin-bottom: 1rem;">I'd love to hear from you</h2>
+            <p class="hero-subtitle text-center" style="margin-bottom: 4rem;">Let’s make something you’ll be proud of.
+            </p>
+
+            <div class="contact-grid">
+                <!-- Info Side -->
+                <div class="contact-info glass-card">
+                    <p class="contact-desc">Got a question, want a custom template, or just want to connect? Send me a
+                        message — I read every single one.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon-wrapper">
+                            <i class="ph ph-envelope-simple gradient-text"></i>
+                        </div>
+                        <div>
+                            <h4>Drop me an email</h4>
+                            <a href="mailto:thugbhai86@gmail.com">thugbhai86@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon-wrapper">
+                            <i class="ph ph-clock gradient-text"></i>
+                        </div>
+                        <div>
+                            <h4>Response Time</h4>
+                            <p>I'll reply within 24 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon-wrapper">
+                            <i class="ph ph-map-pin gradient-text"></i>
+                        </div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Writing to you from India 🇮🇳</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="contact-form-wrapper glass-card">
+                    <form class="contact-form" onsubmit="event.preventDefault();">
+                        <div class="form-group" style="transition-delay: 0.1s;">
+                            <label for="name">Your name</label>
+                            <input type="text" id="name" placeholder="What should I call you?" required>
+                        </div>
+
+                        <div class="form-group" style="transition-delay: 0.2s;">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group" style="transition-delay: 0.3s;">
+                            <label for="message">What's on your mind?</label>
+                            <textarea id="message" rows="4" placeholder="Tell me what you're thinking..."
+                                required></textarea>
+                        </div>
+
+                        <div class="contact-submit-wrapper"
+                            style="transition-delay: 0.4s; display: flex; gap: 1rem; align-items: center;">
+                            <button type="button" id="contactWhatsAppBtn" class="btn-primary glow-effect contact-submit"
+                                style="flex: 1; margin-top: 1rem; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); border: none;"><i
+                                    class="ph ph-whatsapp-logo" style="margin-right: 0.5rem; font-size: 1.2rem;"></i>
+                                WhatsApp</button>
+                            <button type="button" id="contactEmailBtn" class="btn-primary contact-submit"
+                                style="flex: 1; margin-top: 1rem; border: none; background: var(--text-secondary);"><i
+                                    class="ph ph-envelope-simple" style="margin-right: 0.5rem; font-size: 1.2rem;"></i>
+                                Email</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer id="footer" class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="#" class="logo footer-logo">
+                        <i class="ph-fill ph-heart"></i>
+                        ahmad web store
+                    </a>
+                    <p class="footer-desc">Premium customized website templates for every special occasion.</p>
+                    <div class="social-links" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="https://www.instagram.com/realdevahmed?igsh=N3lscmlsYWk3Z3cy" target="_blank"
+                            aria-label="Instagram"
+                            style="display: inline-block; margin-bottom: 0; transition: transform 0.2s, color 0.2s;"
+                            onmouseover="this.style.color='#FFB6B9'; this.style.transform='translateY(-2px)';"
+                            onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateY(0)';"><i
+                                class="ph ph-instagram-logo" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" aria-label="Twitter"
+                            style="display: inline-block; margin-bottom: 0; transition: transform 0.2s, color 0.2s;"
+                            onmouseover="this.style.color='#FFB6B9'; this.style.transform='translateY(-2px)';"
+                            onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateY(0)';"><i
+                                class="ph ph-twitter-logo" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" aria-label="YouTube"
+                            style="display: inline-block; margin-bottom: 0; transition: transform 0.2s, color 0.2s;"
+                            onmouseover="this.style.color='#FFB6B9'; this.style.transform='translateY(-2px)';"
+                            onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateY(0)';"><i
+                                class="ph ph-youtube-logo" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" aria-label="LinkedIn"
+                            style="display: inline-block; margin-bottom: 0; transition: transform 0.2s, color 0.2s;"
+                            onmouseover="this.style.color='#FFB6B9'; this.style.transform='translateY(-2px)';"
+                            onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateY(0)';"><i
+                                class="ph ph-linkedin-logo" style="font-size: 1.5rem;"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#">Templates</a>
+                    <a href="#">Reviews</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Collab</a>
+                    <a href="#">Earn with us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="mailto:support@ahmadwebstore.in">support@ahmadwebstore.in</a>
+                    <a href="mailto:thugbhai86@gmail.com">thugbhai86@gmail.com</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ahmad web store. Made with care.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/social-proof.js"></script>
+    <script src="/js/features.js"></script>
+    <!-- Pre-warming & Performance Scripts -->
+    <script>
+        // High-speed Pre-warming: Prefetch template content on hover to make previews feel instant
+        document.addEventListener('mouseover', (e) => {
+            const link = e.target.closest('a[href^="/preview/"]');
+            if (link && !link.dataset.prewarmed) {
+                const url = link.href;
+                const prefetch = document.createElement('link');
+                prefetch.rel = 'prefetch';
+                prefetch.href = url;
+                document.head.appendChild(prefetch);
+                link.dataset.prewarmed = 'true';
+            }
+        });
+
+        // Instant Page Fade: Make transitions feel snappier
+        window.addEventListener('pageshow', () => {
+            document.body.style.opacity = '1';
+        });
+        
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.hostname === window.location.hostname && !link.hash) {
+                    document.body.style.transition = 'opacity 0.2s ease-out';
+                    document.body.style.opacity = '0';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

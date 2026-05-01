@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - ahmad web store</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .success-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .success-card {
+            max-width: 500px;
+            padding: 3rem;
+            animation: form-entry 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .success-icon {
+            font-size: 5rem;
+            color: #25D366;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="success-page">
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="success-card glass-card">
+        <i class="ph-fill ph-check-circle success-icon"></i>
+        <h1 style="margin-bottom: 1rem;">Payment Successful!</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            Thank you for your order! Your template personalization is now being processed. We will reach out to you if we need any more details via WhatsApp.
+        </p>
+        <p id="payment-id-display" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 2rem;"></p>
+        
+        <a href="index.html" class="btn-primary" style="display: inline-flex;">Return Home ❤️</a>
+    </div>
+
+    <!-- Script to maintain dark mode & show ID -->
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'css/dark-theme.css';
+            link.id = 'dark-theme-style';
+            document.head.appendChild(link);
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentId = urlParams.get('payment');
+        if(paymentId) {
+            document.getElementById('payment-id-display').innerText = `Transaction ID: ${paymentId}`;
+        }
+    </script>
+</body>
+</html>

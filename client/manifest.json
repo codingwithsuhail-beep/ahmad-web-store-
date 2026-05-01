@@ -1,0 +1,28 @@
+{
+    "name": "Ahmad Web Store",
+    "short_name": "Ahmad Web",
+    "description": "Premium customized website templates — Get your business online in 24-48 hours",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#faf9fd",
+    "theme_color": "#FFB6B9",
+    "orientation": "portrait-primary",
+    "categories": ["business", "design", "shopping"],
+    "icons": [
+        {
+            "src": "assets/icons/icon-192.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/icons/icon-512.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [],
+    "prefer_related_applications": false
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ahmad Builds</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --bg: #0f172a;
+            --sidebar: #1e293b;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem 3rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card h2 {
+            font-size: 1.5rem;
+        }
+
+        /* Template Table */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .template-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .template-img {
+            width: 48px;
+            height: 32px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: #334155;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: 0.2s;
+        }
+
+        .btn-icon:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-icon.delete:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            place-items: center;
+            padding: 2rem;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: var(--card);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        input,
+        textarea,
+        select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="ph-fill ph-rocket-launch"></i>
+            Ahmad Admin
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="nav-item active"><i class="ph ph-squares-four"></i> Templates</a>
+            <a href="#" class="nav-item"><i class="ph ph-shopping-cart"></i> Orders</a>
+            <a href="#" class="nav-item"><i class="ph ph-users"></i> Customers</a>
+            <a href="#" class="nav-item"><i class="ph ph-chart-line-up"></i> Analytics</a>
+            <a href="#" class="nav-item"><i class="ph ph-gear"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Template Management</h1>
+            <button class="btn-primary" onclick="openModal()">
+                <i class="ph ph-plus"></i> Add New Template
+            </button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Total Templates</p>
+                <h2 id="count-total">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Categories</p>
+                <h2 id="count-categories">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Avg. Price</p>
+                <h2 id="avg-price">₹0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Active Users</p>
+                <h2>1.2k</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Template</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="template-table-body">
+                    <!-- Rows will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Template</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="template-form">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Template Title</label>
+                        <input type="text" id="title" required placeholder="e.g. Modern E-commerce">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="professional">Professional</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="portfolio">Portfolio</option>
+                            <option value="store">Store</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ID / Slug</label>
+                        <input type="text" id="template-id" placeholder="auto-generated">
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Original Price (₹)</label>
+                        <input type="number" id="originalPrice">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Image URL</label>
+                        <input type="text" id="image" required placeholder="/assets/images/...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Preview URL</label>
+                        <input type="text" id="previewUrl" placeholder="https://...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea id="description" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Template</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let templates = [];
+
+        async function fetchTemplates() {
+            const res = await fetch('/api/templates');
+            templates = await res.json();
+            renderTable();
+            updateStats();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('template-table-body');
+            tbody.innerHTML = templates.map(t => `
+                <tr>
+                    <td>
+                        <div class="template-info">
+                            <img src="${t.image}" class="template-img">
+                            <div>
+                                <div style="font-weight: 600">${t.title}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted)">${t.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge">${t.category}</span></td>
+                    <td>
+                        <div style="font-weight: 600">₹${t.price}</div>
+                        ${t.originalPrice ? `<div style="font-size: 0.75rem; text-decoration: line-through; color: var(--text-muted)">₹${t.originalPrice}</div>` : ''}
+                    </td>
+                    <td><span class="badge" style="background: rgba(34, 197, 94, 0.1); color: #22c55e">Active</span></td>
+                    <td>
+                        <div class="actions">
+                            <button class="btn-icon" onclick="editTemplate('${t.id}')"><i class="ph ph-pencil"></i></button>
+                            <button class="btn-icon delete"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('count-total').innerText = templates.length;
+            const categories = new Set(templates.map(t => t.category)).size;
+            document.getElementById('count-categories').innerText = categories;
+            const avg = Math.round(templates.reduce((acc, t) => acc + t.price, 0) / templates.length);
+            document.getElementById('avg-price').innerText = '₹' + avg.toLocaleString();
+        }
+
+        const modal = document.getElementById('modal-overlay');
+        const form = document.getElementById('template-form');
+
+        function openModal() {
+            modal.style.display = 'grid';
+            form.reset();
+            document.getElementById('modal-title').innerText = 'Add New Template';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = {
+                title: document.getElementById('title').value,
+                category: document.getElementById('category').value,
+                id: document.getElementById('template-id').value,
+                price: parseInt(document.getElementById('price').value),
+                originalPrice: parseInt(document.getElementById('originalPrice').value),
+                image: document.getElementById('image').value,
+                previewUrl: document.getElementById('previewUrl').value,
+                description: document.getElementById('description').value,
+                features: ["Modern UI", "Responsive"], // Default for now
+                tags: []
+            };
+
+            const res = await fetch('/api/templates', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+
+            if (res.ok) {
+                fetchTemplates();
+                closeModal();
+            }
+        });
+
+        fetchTemplates();
+    </script>
+</body>
+
+</html>
